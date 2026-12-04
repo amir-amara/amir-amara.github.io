@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلة الكثافة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a 7th grader's study
+   IDEA the student's own lined notebook, turned into a game of five stations
+   PICTURE a live experiment in every station: box, measuring cylinder, scale, density ruler, water tank
+   COLOUR paper #fdfcf7, ink #1e293b, notebook blue #1d4ed8, margin red #e11d48, tags pink/yellow/green/blue
+   TYPE Aref Ruqaa headings + Tajawal text
+   LAYOUT score bar on top, station chips, one station at a time; single column 720px, stacks the same on phone */
+:root{color-scheme:light;--paper:#fdfcf7;--line:#dbe6f3;--ink:#1e293b;--mute:#475569;--blue:#1d4ed8;--red:#e11d48;--pink:#fbd3e9;--yellow:#fff3a3;--green:#dcfce7;--gblue:#dbeafe;--ok:#15803d;--bad:#b91c1c;--card:#fff;--edge:#cbd5e1;--water:#7cc4f0}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.75 Tajawal,Arial,system-ui,sans-serif;background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px);overflow-x:clip}
+body::after{content:"";position:fixed;top:0;bottom:0;right:max(10px,env(safe-area-inset-right,0px));width:2px;background:#f4a3b5;pointer-events:none}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(26px,calc(env(safe-area-inset-right,0px) + 22px));padding-bottom:40px}
+h1,h2,h3{font-family:"Aref Ruqaa",Tajawal,serif;color:var(--blue);line-height:1.25;margin:.4em 0 .3em}
+h1{font-size:clamp(32px,7vw,46px)}
+h2{font-size:clamp(28px,6vw,38px)}
+h3{font-size:24px}
+p{margin:.4em 0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(4px);border-bottom:2px solid var(--line);padding:8px 0}
+.bar .in{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(26px,calc(env(safe-area-inset-right,0px) + 22px));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.score{font-weight:800;font-size:18px;white-space:nowrap}
+.score b{color:var(--blue);font-size:22px}
+.meter{flex:1 1 140px;height:12px;border-radius:9px;background:#e2e8f0;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#1d4ed8);transition:width .5s}
+.badges{display:flex;gap:4px;font-size:22px}
+.badges span{opacity:.18;filter:grayscale(1);transition:.4s}
+.badges span.on{opacity:1;filter:none}
+nav.st{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+nav.st a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--edge);border-radius:14px;padding:6px 10px;font-weight:700;font-size:15px;white-space:nowrap}
+nav.st a.cur{border-color:var(--blue);background:var(--gblue)}
+nav.st a.done::after{content:" ✓";color:var(--ok)}
+section.page{display:none}
+section.page.show{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;padding:2px 12px;border-radius:8px;font-weight:800;font-size:15px;margin:14px 0 4px}
+.t-pink{background:var(--pink)}.t-yellow{background:var(--yellow)}.t-green{background:var(--green)}.t-blue{background:var(--gblue)}
+.card{background:var(--card);border:1.5px solid var(--edge);border-radius:14px;padding:14px 16px;margin:8px 0 14px}
+.dash{border:2px dashed #f0a6c9}
+.key{background:var(--yellow);border:2px solid #f0a6c9;border-radius:12px;padding:10px 14px;font-weight:800;font-size:19px;text-align:center;margin:10px 0}
+.note{background:#fff7ed;border-right:5px solid #fb923c;border-radius:8px;padding:8px 12px;font-size:15px;margin:8px 0}
+.en{direction:ltr;unicode-bidi:isolate}
+ul.ok{list-style:none;padding:0;margin:4px 0}
+ul.ok li{padding-right:26px;position:relative}
+ul.ok li::before{content:"✔";position:absolute;right:0;color:var(--ok);font-weight:800}
+.lab{background:#fff;border:2px solid var(--blue);border-radius:16px;padding:12px;margin:10px 0 16px}
+.lab h3{margin-top:0}
+.fig{position:relative;width:100%}
+.fig svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl label{display:flex;align-items:center;gap:8px;flex:1 1 180px;font-weight:700;font-size:15px}
+input[type=range]{flex:1;accent-color:var(--blue);height:28px}
+button,.chip{font:inherit;font-size:15px;font-weight:700;border-radius:12px;border:2px solid var(--edge);background:#fff;color:var(--ink);padding:7px 14px;cursor:pointer;min-height:44px}
+button:hover,.chip:hover{border-color:var(--blue)}
+button:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on{background:var(--gblue);border-color:var(--blue)}
+.read{font-weight:800;font-size:18px;text-align:center;background:var(--gblue);border-radius:10px;padding:6px 10px;margin-top:6px}
+.read .big{font-size:24px;color:var(--blue)}
+input[type=text],select{font:inherit;font-size:16px;border:2px solid var(--edge);border-radius:10px;padding:6px 10px;background:#fff;color:var(--ink);min-height:44px}
+input.ans{width:9em;text-align:center;direction:ltr}
+.q{background:#fff;border:1.5px solid var(--edge);border-radius:14px;padding:12px 14px;margin:10px 0;position:relative}
+.q .n{display:inline-block;background:var(--pink);border-radius:8px;padding:0 10px;font-weight:800;margin-left:6px}
+.q .pts{position:absolute;left:12px;top:10px;font-size:13px;font-weight:800;color:var(--mute)}
+.q p.qt{font-weight:700;margin:.2em 0 .5em;padding-left:56px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.opt{text-align:right}
+.opt.right{background:var(--green);border-color:var(--ok)}
+.opt.wrong{background:#fee2e2;border-color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fb{margin-top:8px;border-radius:10px;padding:6px 12px;font-weight:700;display:none}
+.fb.show{display:block;animation:pop .3s}
+.fb.good{background:var(--green);color:#14532d}
+.fb.try{background:#fee2e2;color:#7f1d1d}
+.fb.hint{background:var(--yellow);color:#713f12}
+.q.solved{border-color:var(--ok);box-shadow:inset -6px 0 0 var(--ok)}
+.tri text{font-family:Tajawal,Arial,sans-serif;font-weight:800}
+.tri .part{cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid var(--edge);padding:4px 8px;text-align:center}
+th{background:var(--gblue)}
+.scroll{overflow-x:auto}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.map a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--edge);border-radius:16px;padding:10px 14px}
+.map a b{font-family:"Aref Ruqaa",Tajawal,serif;color:var(--blue);font-size:24px;display:block}
+.map a small{color:var(--mute);font-size:14px}
+.map a .stars{float:left;font-size:18px;letter-spacing:2px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:#1e293b;color:#fff;border-radius:16px;padding:10px 18px;font-weight:800;z-index:9;transition:transform .4s;max-width:90vw;text-align:center}
+.toast.up{transform:translate(-50%,0)}
+.final{font-size:20px;text-align:center}
+footer{text-align:center;color:var(--mute);font-family:"Aref Ruqaa",Tajawal,serif;font-size:20px;margin-top:30px}
+@media(max-width:600px){body{font-size:16px}.q p.qt{padding-left:0;padding-top:14px}table{font-size:13px}th,td{padding:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="bar"><div class="in">
+  <div class="score">النقاط: <b id="pts">0</b> / <span id="maxp">0</span></div>
+  <div class="meter" aria-label="التقدّم"><i id="meter"></i></div>
+  <div class="badges" id="badges" aria-label="الأوسمة"></div>
+</div></div>
+
+<div class="wrap">
+<nav class="st" id="nav">
+  <a href="#home" data-p="home">البداية</a>
+  <a href="#volume" data-p="volume">1 الحجم</a>
+  <a href="#mass" data-p="mass">2 الكتلة</a>
+  <a href="#density" data-p="density">3 الكثافة</a>
+  <a href="#float" data-p="float">4 الطفو</a>
+  <a href="#final" data-p="final">5 التحدّي</a>
+</nav>
+
+<!-- ===== البداية ===== -->
+<section class="page" id="home">
+  <h1>لماذا يطفو الخشب ويغرق المسمار؟</h1>
+  <p>في هذه الرحلة ستمرّ بخمس محطات. في كل محطة: <b>تقرأ</b> شرحًا قصيرًا، <b>تجرّب</b> تجربة صغيرة بيدك، ثم <b>تحلّ</b> أسئلة وتجمع نقاطًا.</p>
+  <div class="map" id="map">
+    <a href="#volume" data-s="volume"><span class="stars"></span><b>1 الحجم</b><small>كم مكانًا يشغل الجسم؟ وتجربة إزاحة الماء.</small></a>
+    <a href="#mass" data-s="mass"><span class="stars"></span><b>2 الكتلة</b><small>كمية المادة، الوحدات، وكيف نزن السائل.</small></a>
+    <a href="#density" data-s="density"><span class="stars"></span><b>3 الكثافة</b><small>الكتلة ÷ الحجم، ومثلث القوانين.</small></a>
+    <a href="#float" data-s="float"><span class="stars"></span><b>4 الطفو</b><small>متى يطفو الجسم ومتى يرسب؟ حوض تجارب.</small></a>
+    <a href="#final" data-s="final"><span class="stars"></span><b>5 التحدّي النهائي</b><small>أسئلة من كل المحطات للحصول على وسام الخبير.</small></a>
+  </div>
+  <span class="tag t-yellow">كيف أجمع النقاط؟</span>
+  <div class="card">
+    <ul class="ok">
+      <li>إجابة صحيحة من المحاولة الأولى = <b>10 نقاط</b>.</li>
+      <li>صحيحة بعد خطأ أو بعد التلميح = <b>5 نقاط</b>. لا بأس بالخطأ، هكذا نتعلّم!</li>
+      <li>أنهِ كل أسئلة المحطة لتربح <b>وسامها</b> 🏅، وتحصل على 3 نجوم إذا جمعت 80% من نقاطها.</li>
+    </ul>
+    <p style="font-size:15px;color:var(--mute)">يُحفظ تقدّمك في هذا الجهاز. <button id="reset" style="min-height:36px;padding:2px 10px;font-size:14px">ابدأ من جديد</button></p>
+  </div>
+  <span class="tag t-blue">مادة الامتحان (حسب الدفتر)</span>
+  <div class="card">الأجسام والمادة ص54–55، الحجم ص56–59. وفي الدفتر أيضًا: الكتلة والكثافة (ص64–71) والطفو (ص74).</div>
+  <div class="next"><span></span><a href="#volume"><button class="main">ابدأ المحطة الأولى ←</button></a></div>
+</section>
+
+<!-- ===== الحجم ===== -->
+<section class="page" id="volume">
+  <h2>المحطة 1: الحجم</h2>
+  <span class="tag t-pink">اقرأ</span>
+  <div class="card">
+    <p><b>الحجم</b> هو مقدار الحيّز (المكان) الذي يشغله الجسم.</p>
+    <div class="key">1 لتر = 1000 مل &nbsp;&nbsp;|&nbsp;&nbsp; 1 مل = 1 سم³</div>
+    <ul class="ok">
+      <li><b>جسم صلب منتظم</b> (صندوق، مكعب): الحجم = الطول × العرض × الارتفاع.</li>
+      <li><b>جسم صلب غير منتظم</b> (حجر، مفتاح): نقيسه بـ <b>إزاحة الماء</b> في مخبار مدرّج.</li>
+      <li><b>سائل</b>: نسكبه في أداة مدرّجة (مخبار، كأس مدرّجة) ونقرأ الرقم.</li>
+      <li><b>غاز</b>: يملأ الوعاء كله، لذلك حجم الغاز = حجم الوعاء.</li>
+    </ul>
+  </div>
+
+  <div class="lab">
+    <h3>جرّب: ابنِ صندوقًا</h3>
+    <div class="ctrl">
+      <label>الطول <input type="range" id="bL" min="1" max="6" value="5"> <span id="bLv"></span></label>
+      <label>العرض <input type="range" id="bW" min="1" max="6" value="2"> <span id="bWv"></span></label>
+      <label>الارتفاع <input type="range" id="bH" min="1" max="6" value="1"> <span id="bHv"></span></label>
+    </div>
+    <div class="fig"><svg id="boxSvg" viewBox="0 0 400 230" role="img" aria-label="صندوق من مكعبات"></svg></div>
+    <div class="read" id="boxRead"></div>
+  </div>
+
+  <div class="lab">
+    <h3>جرّب: إزاحة الماء</h3>
+    <p style="font-size:15px">في المخبار 10 مل ماء. اختر جسمًا وأنزله، ثم اقرأ الارتفاع الجديد.</p>
+    <div class="ctrl" id="dispBtns">
+      <button class="chip on" data-v="7" data-o="stone">حجر</button>
+      <button class="chip" data-v="3" data-o="key">مفتاح</button>
+      <button class="chip" data-v="12" data-o="car">سيارة لعبة</button>
+      <button class="main" id="dropBtn">أنزل الجسم ↓</button>
+    </div>
+    <div class="fig"><svg id="cylSvg" viewBox="0 0 400 300" role="img" aria-label="مخبار مدرّج"></svg></div>
+    <div class="read" id="cylRead">قبل: 10 مل</div>
+  </div>
+
+  <span class="tag t-blue">حلّ واجمع النقاط</span>
+  <div id="q-volume"></div>
+  <div class="next"><a href="#home"><button>→ البداية</button></a><a href="#mass"><button class="main">المحطة التالية ←</button></a></div>
+</section>
+
+<!-- ===== الكتلة ===== -->
+<section class="page" id="mass">
+  <h2>المحطة 2: الكتلة</h2>
+  <span class="tag t-pink">اقرأ</span>
+  <div class="card">
+    <p><b>الكتلة</b> هي كمية المادة الموجودة في الجسم. نقيسها بـ <b>الميزان</b>.</p>
+    <div class="key">طن ← كغم ← غم ← ملغم &nbsp; (كل خطوة × 1000)</div>
+    <ul class="ok">
+      <li>1 طن = 1000 كغم، 1 كغم = 1000 غم، 1 غم = 1000 ملغم.</li>
+      <li>من وحدة كبيرة إلى صغيرة نضرب بـ 1000، ومن صغيرة إلى كبيرة نقسم على 1000.</li>
+      <li><b>كتلة سائل:</b> نزن الوعاء فارغًا، ثم مع السائل، ونطرح.</li>
+      <li><b>كتلة غاز:</b> نزن بالونًا فارغًا ثم منفوخًا، والفرق هو كتلة الهواء.</li>
+    </ul>
+  </div>
+  <div class="card dash">
+    <p><b>الكتلة ليست الوزن!</b> الوزن هو قوة جذب الأرض للجسم، ويُقاس بوحدة <b>نيوتن</b> بجهاز الدينامومتر (ميزان نابضي). كتلة رائد الفضاء على القمر هي نفسها على الأرض، لكن وزنه هناك أقل (تقريبًا سدس وزنه على الأرض).</p>
+  </div>
+
+  <div class="lab">
+    <h3>جرّب: كم كتلة العصير؟</h3>
+    <div class="ctrl">
+      <button class="chip on" id="scEmpty">ضع الوعاء فارغًا</button>
+      <button class="chip" id="scFull">اسكب العصير</button>
+    </div>
+    <div class="fig"><svg id="scaleSvg" viewBox="0 0 400 230" role="img" aria-label="ميزان"></svg></div>
+    <div class="read" id="scRead"></div>
+    <div class="note">في الدفتر ظهر الرقم 1300 بجانب هذا المثال. الحساب الصحيح: 1500 − 500 = <b>1000 غم</b>.</div>
+  </div>
+
+  <div class="lab">
+    <h3>جرّب: محوّل الوحدات</h3>
+    <div class="ctrl">
+      <input type="text" id="cvN" class="ans" value="3" inputmode="decimal" aria-label="العدد">
+      <select id="cvF" aria-label="من"><option value="3">طن</option><option value="2" selected>كغم</option><option value="1">غم</option><option value="0">ملغم</option></select>
+      <span>إلى</span>
+      <select id="cvT" aria-label="إلى"><option value="3">طن</option><option value="2">كغم</option><option value="1" selected>غم</option><option value="0">ملغم</option></select>
+    </div>
+    <div class="read" id="cvRead"></div>
+  </div>
+
+  <span class="tag t-blue">حلّ واجمع النقاط</span>
+  <div id="q-mass"></div>
+  <div class="next"><a href="#volume"><button>→ السابقة</button></a><a href="#density"><button class="main">المحطة التالية ←</button></a></div>
+</section>
+
+<!-- ===== الكثافة ===== -->
+<section class="page" id="density">
+  <h2>المحطة 3: الكثافة</h2>
+  <span class="tag t-pink">اقرأ</span>
+  <div class="card">
+    <p>خذ مكعّبًا من الحديد ومكعّبًا من الخشب <b>بنفس الحجم</b>. أيهما أثقل؟ الحديد! لأن المادة فيه "مضغوطة" أكثر. هذا ما نسمّيه <b>الكثافة</b>: كمية المادة في كل 1 سم³.</p>
+    <div class="key">الكثافة = الكتلة ÷ الحجم &nbsp;&nbsp; وحدتها: غم/سم³</div>
+    <p>مثال من الكتاب: 1 لتر ماء (1000 سم³) كتلته 1 كغم (1000 غم)، إذن كثافة الماء = 1000 ÷ 1000 = <b>1 غم/سم³</b>.</p>
+    <ul class="ok">
+      <li>الكثافة صفة للمادة: مسمار حديد صغير وقضيب حديد كبير لهما نفس الكثافة 7.8.</li>
+      <li>لذلك نستعمل الكثافة لنعرف <b>من أي مادة</b> صُنع الجسم.</li>
+    </ul>
+  </div>
+
+  <div class="lab">
+    <h3>مثلث القوانين: اضغط على ما تريد أن تحسبه</h3>
+    <div class="fig" style="max-width:360px;margin:auto"><svg id="triSvg" class="tri" viewBox="0 0 300 230" role="img" aria-label="مثلث الكثافة"></svg></div>
+    <div class="read" id="triRead"></div>
+    <div class="note">انتبه: في الدفتر كُتب "كثافة × حجم = كثافة"، والصحيح: كثافة × حجم = <b>كتلة</b>.</div>
+  </div>
+
+  <div class="lab">
+    <h3>مختبر الكثافة: من أي مادة الجسم؟</h3>
+    <div class="ctrl">
+      <label>الكتلة <input type="range" id="dM" min="1" max="200" value="84"> <span id="dMv"></span></label>
+      <label>الحجم <input type="range" id="dV" min="1" max="50" value="8"> <span id="dVv"></span></label>
+    </div>
+    <div class="read" id="dRead"></div>
+    <div class="fig"><svg id="rulerSvg" viewBox="0 0 400 156" role="img" aria-label="مسطرة الكثافات"></svg></div>
+  </div>
+
+  <span class="tag t-green">جدول الكثافات من الكتاب (ص70)</span>
+  <div class="tables">
+    <div class="scroll"><table><tr><th colspan="2">مواد صلبة</th></tr><tr><th>المادة</th><th>غم/سم³</th></tr><tbody id="tbS"></tbody></table></div>
+    <div class="scroll"><table><tr><th colspan="2">مواد سائلة</th></tr><tr><th>المادة</th><th>غم/سم³</th></tr><tbody id="tbL"></tbody></table></div>
+    <div class="scroll"><table><tr><th colspan="2">مواد غازية</th></tr><tr><th>المادة</th><th>غم/سم³</th></tr><tbody id="tbG"></tbody></table></div>
+  </div>
+  <div class="note">في الكتاب كُتب للهواء 0.0128 ولثاني أكسيد الكربون 0.0198، ويبدو أنه خطأ مطبعي. القيم الصحيحة تقريبًا 0.0013 و0.002 (قريبة من الأكسجين).</div>
+
+  <span class="tag t-blue">حلّ واجمع النقاط</span>
+  <div id="q-density"></div>
+  <div class="next"><a href="#mass"><button>→ السابقة</button></a><a href="#float"><button class="main">المحطة التالية ←</button></a></div>
+</section>
+
+<!-- ===== الطفو ===== -->
+<section class="page" id="float">
+  <h2>المحطة 4: الطفو</h2>
+  <span class="tag t-pink">اقرأ</span>
+  <div class="card">
+    <p>هل يطفو الجسم أم يرسب؟ <b>لا يقرّر ذلك وزنه</b>، بل كثافته مقارنة بكثافة السائل. جذع خشب كتلته 100 كغم يطفو، وحجر كتلته 100 غم فقط يرسب!</p>
+    <div class="key">كثافة الجسم أقل من السائل ← يطفو<br>كثافة الجسم أكبر من السائل ← يرسب</div>
+    <ul class="ok">
+      <li>كثافة الماء 1 غم/سم³: الجليد (0.9) يطفو، والحديد (7.8) يرسب.</li>
+      <li>السفينة الحديدية تطفو لأن في داخلها هواءً كثيرًا، فمعدّل كثافة السفينة كلها أقل من كثافة الماء.</li>
+      <li>السمكة تغيّر كمية الغاز في "كيس السباحة" لتطفو أو تغوص.</li>
+    </ul>
+  </div>
+
+  <div class="lab">
+    <h3>حوض التجارب</h3>
+    <p style="font-size:15px">اختر السائل، ثم اختر مادة المكعّب وراقب.</p>
+    <div class="ctrl" id="liqBtns"></div>
+    <div class="ctrl" id="matBtns"></div>
+    <div class="fig"><svg id="tankSvg" viewBox="0 0 400 260" role="img" aria-label="حوض فيه سائل ومكعب"></svg></div>
+    <div class="read" id="tankRead"></div>
+  </div>
+
+  <span class="tag t-blue">حلّ واجمع النقاط</span>
+  <div id="q-float"></div>
+  <div class="next"><a href="#density"><button>→ السابقة</button></a><a href="#final"><button class="main">إلى التحدّي ←</button></a></div>
+</section>
+
+<!-- ===== التحدي ===== -->
+<section class="page" id="final">
+  <h2>المحطة 5: التحدّي النهائي</h2>
+  <p>أسئلة من كل المحطات. أجب عنها كلها لتربح وسام <b>خبير الكثافة</b> 🏆</p>
+  <div id="q-final"></div>
+  <div class="card final" id="finalBox"></div>
+  <div class="next"><a href="#float"><button>→ السابقة</button></a><a href="#home"><button class="main">الخريطة والنجوم</button></a></div>
+</section>
+
+<footer>الأستاذ أمير امارة</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=x=>String(+(+x).toFixed(3));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(ms,fn,done){if(RM){fn(1);done&&done();return}const t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/ms);fn(ease(p));p<1?requestAnimationFrame(step):done&&done()};requestAnimationFrame(step)}
+
+/* ---------- المواد (جدول ص70) ---------- */
+const SOL=[['حديد',7.8],['جليد',0.9],['مطاط',0.95],['ماس',3.5],['زجاج',2.5],['كلكار',0.02],['ذهب',19.3],['فضة',10.5],['ألومنيوم',2.7],['برونز',8.7],['خشب صنوبر جاف',0.5]];
+const LIQ=[['كحول',0.79],['زئبق',13.53],['ماء',1.0],['زيت زيتون',0.92]];
+const GAS=[['هواء','0.0128 *'],['ثاني أكسيد الكربون','0.0198 *'],['هيدروجين','0.00009'],['هيليوم','0.00018'],['أكسجين','0.0013']];
+const row=r=>`<tr><td>${r[0]}</td><td>${typeof r[1]==='number'?fmt(r[1]):r[1]}</td></tr>`;
+$('#tbS').innerHTML=SOL.map(row).join('');$('#tbL').innerHTML=LIQ.map(row).join('');$('#tbG').innerHTML=GAS.map(row).join('');
+
+/* ---------- الأسئلة ---------- */
+const Q={
+volume:[
+ {t:'mc',q:'1 لتر يساوي:',o:['100 مل','1000 مل','10 مل','1 مل'],a:1,h:'تذكّر: لتر = ألف ...',w:'1 لتر = 1000 مل.'},
+ {t:'num',q:'صندوق طوله 5 سم، عرضه 2 سم، ارتفاعه 1 سم. ما حجمه؟',u:'سم³',a:10,h:'الحجم = الطول × العرض × الارتفاع.',w:'5 × 2 × 1 = 10 سم³.'},
+ {t:'num',q:'في المخبار 10 مل ماء. أنزلنا حجرًا فارتفع الماء إلى 17 مل. ما حجم الحجر؟',u:'سم³',a:7,h:'اطرح القراءة الأولى من القراءة الثانية.',w:'17 − 10 = 7 مل = 7 سم³.'},
+ {t:'mc',q:'أدخلنا غازًا إلى وعاء مغلق حجمه 2 لتر. ما حجم الغاز؟',o:['أقل من 2 لتر','2 لتر','أكثر من 2 لتر','لا يمكن معرفته'],a:1,h:'الغاز ينتشر في كل مكان داخل الوعاء.',w:'الغاز يملأ الوعاء كله، فحجمه = حجم الوعاء = 2 لتر.'},
+ {t:'mc',q:'أي واحدة من هذه <b>ليست</b> وحدة حجم؟',o:['مل','سم³','غم','لتر'],a:2,h:'واحدة منها نستعملها مع الميزان.',w:'الغرام وحدة كتلة، وليس حجمًا.'},
+ {t:'num',q:'مكعّب طول ضلعه 3 سم. ما حجمه؟',u:'سم³',a:27,h:'في المكعب: الطول = العرض = الارتفاع.',w:'3 × 3 × 3 = 27 سم³.'}
+],
+mass:[
+ {t:'num',q:'3 كغم = كم غرامًا؟',u:'غم',a:3000,h:'من كبيرة إلى صغيرة: نضرب بـ 1000.',w:'3 × 1000 = 3000 غم.'},
+ {t:'num',q:'2500 ملغم = كم غرامًا؟',u:'غم',a:2.5,h:'من صغيرة إلى كبيرة: نقسم على 1000.',w:'2500 ÷ 1000 = 2.5 غم.'},
+ {t:'num',q:'وعاء فارغ كتلته 200 غم. مع الماء أصبحت كتلته 650 غم. ما كتلة الماء؟',u:'غم',a:450,h:'كتلة الماء = (الوعاء مع الماء) − (الوعاء فارغًا).',w:'650 − 200 = 450 غم.'},
+ {t:'mc',q:'رائد فضاء كتلته على الأرض 60 كغم. ما كتلته على القمر؟',o:['10 كغم','60 كغم','360 كغم','صفر'],a:1,h:'هل تتغيّر كمية المادة في جسمه إذا سافر؟',w:'الكتلة لا تتغيّر بتغيّر المكان: 60 كغم. الذي يتغيّر هو الوزن.'},
+ {t:'mc',q:'بأي وحدة نقيس <b>الوزن</b>؟',o:['كغم','نيوتن','لتر','غم/سم³'],a:1,h:'الوزن قوة.',w:'الوزن قوة، ووحدة القوة نيوتن.'},
+ {t:'num',q:'1.5 طن = كم كغم؟',u:'كغم',a:1500,h:'1 طن = 1000 كغم.',w:'1.5 × 1000 = 1500 كغم.'}
+],
+density:[
+ {t:'num',q:'مكعّب كتلته 84 غم وحجمه 8 سم³. ما كثافته؟',u:'غم/سم³',a:10.5,h:'الكثافة = الكتلة ÷ الحجم.',w:'84 ÷ 8 = 10.5 غم/سم³.'},
+ {t:'mc',q:'حسب الجدول، من أي مادة صُنع المكعّب في السؤال السابق (10.5)؟',o:['حديد','ذهب','فضة','ألومنيوم'],a:2,h:'ابحث عن 10.5 في جدول المواد الصلبة.',w:'كثافة الفضة 10.5 غم/سم³.'},
+ {t:'num',q:'جسم كتلته 54 غم وحجمه 20 سم³. ما كثافته؟',u:'غم/سم³',a:2.7,h:'اقسم الكتلة على الحجم.',w:'54 ÷ 20 = 2.7 غم/سم³، وهي كثافة الألومنيوم.'},
+ {t:'num',q:'قطعة ذهب حجمها 2 سم³ (كثافة الذهب 19.3). ما كتلتها؟',u:'غم',a:38.6,h:'غطِّ "الكتلة" في المثلث: الكتلة = الكثافة × الحجم.',w:'19.3 × 2 = 38.6 غم.'},
+ {t:'num',q:'قطعة حديد كتلتها 78 غم (كثافة الحديد 7.8). ما حجمها؟',u:'سم³',a:10,h:'الحجم = الكتلة ÷ الكثافة.',w:'78 ÷ 7.8 = 10 سم³.'},
+ {t:'mc',q:'قطعنا قضيب حديد إلى نصفين. ماذا يحدث لكثافة كل نصف؟',o:['تصبح النصف','تتضاعف','تبقى 7.8 كما هي','تصبح صفرًا'],a:2,h:'هل تغيّرت المادة نفسها؟',w:'الكتلة والحجم صارا النصف معًا، فالكثافة لا تتغيّر: صفة للمادة.'}
+],
+float:[
+ {t:'mc',q:'وضعنا قطعة جليد (0.9) في الماء (1). ماذا يحدث؟',o:['تطفو','ترسب','تذوب فورًا','تبقى في المنتصف'],a:0,h:'قارن 0.9 مع 1.',w:'0.9 أقل من 1، لذلك يطفو الجليد.'},
+ {t:'mc',q:'وضعنا قطعة مطاط (0.95) في زيت الزيتون (0.92). ماذا يحدث؟',o:['تطفو','ترسب'],a:1,h:'السائل هنا ليس ماءً. قارن 0.95 مع 0.92.',w:'0.95 أكبر من 0.92، لذلك يرسب المطاط في الزيت (مع أنه يطفو في الماء!).'},
+ {t:'mc',q:'مكعّب كتلته 30 غم وحجمه 40 سم³. هل يطفو في الماء؟',o:['يطفو، كثافته 0.75','يرسب، كثافته 1.33','يرسب لأن كتلته كبيرة'],a:0,h:'احسب الكثافة أولًا: 30 ÷ 40.',w:'30 ÷ 40 = 0.75، أقل من 1، فيطفو.'},
+ {t:'mc',q:'لماذا تطفو سفينة مصنوعة من الحديد؟',o:['لأن الحديد خفيف','لأن معدّل كثافة السفينة مع الهواء الذي فيها أقل من الماء','لأن ماء البحر لا يتأثر بالحديد','لأن السفينة كبيرة جدًا'],a:1,h:'ماذا يوجد داخل السفينة غير الحديد؟',w:'السفينة مليئة بالهواء، فمعدّل كثافتها كلها أقل من كثافة الماء.'},
+ {t:'mc',q:'هل تطفو قطعة حديد (7.8) في الزئبق (13.53)؟',o:['نعم تطفو','لا، ترسب'],a:0,h:'قارن كثافة الحديد بكثافة الزئبق.',w:'7.8 أقل من 13.53، فيطفو الحديد على الزئبق! جرّبها في الحوض.'},
+ {t:'mc',q:'جذع خشب كتلته 100 كغم وحجر صغير كتلته 100 غم. ماذا يحدث في الماء؟',o:['كلاهما يرسب','الخشب يطفو والحجر يرسب','الخشب يرسب لأنه أثقل','كلاهما يطفو'],a:1,h:'ما الذي يقرّر: الوزن أم الكثافة؟',w:'الطفو تقرّره الكثافة لا الكتلة: الخشب أقل كثافة من الماء، والحجر أكبر.'}
+],
+final:[
+ {t:'num',q:'2 لتر = كم سم³؟',u:'سم³',a:2000,h:'1 لتر = 1000 مل = 1000 سم³.',w:'2 × 1000 = 2000 سم³.'},
+ {t:'num',q:'كأس فارغة كتلتها 300 غم. مع 500 سم³ من سائل صارت 760 غم. ما كثافة السائل؟',u:'غم/سم³',a:0.92,h:'أولًا كتلة السائل: 760 − 300. ثم اقسم على الحجم.',w:'760 − 300 = 460 غم، و 460 ÷ 500 = 0.92 غم/سم³ (زيت زيتون).'},
+ {t:'mc',q:'خاتم كتلته 21 غم وحجمه 2 سم³. البائع يقول إنه من الذهب. هل هو صادق؟',o:['نعم، كثافته 19.3','لا، كثافته 10.5 وهي كثافة الفضة','لا يمكن المعرفة'],a:1,h:'احسب 21 ÷ 2 وقارن بالجدول.',w:'21 ÷ 2 = 10.5، وهذه كثافة الفضة وليس الذهب (19.3).'},
+ {t:'mc',q:'أيّ مادة كثافتها الأكبر؟',o:['زئبق','حديد','ذهب','فضة'],a:2,h:'انظر إلى الجدول.',w:'الذهب 19.3 هو الأكبر بين هذه المواد.'},
+ {t:'num',q:'جسم كثافته 2.5 وحجمه 4 سم³. ما كتلته؟',u:'غم',a:10,h:'الكتلة = الكثافة × الحجم.',w:'2.5 × 4 = 10 غم.'},
+ {t:'mc',q:'صندوقان بنفس الحجم: الأول من الخشب والثاني من الحديد. أيهما كتلته أكبر؟',o:['الخشب','الحديد','متساويان'],a:1,h:'بنفس الحجم، الأكثر كثافة هو الأثقل.',w:'الحديد أكثر كثافة، فكتلته أكبر بنفس الحجم.'},
+ {t:'mc',q:'نريد أن نعرف حجم مفتاح. أي طريقة هي الأنسب؟',o:['طول × عرض × ارتفاع','إزاحة الماء في مخبار مدرّج','نضعه على الميزان'],a:1,h:'المفتاح جسم غير منتظم الشكل.',w:'للجسم غير المنتظم نستعمل إزاحة الماء.'},
+ {t:'mc',q:'كحول كثافته 0.79. هل يطفو الجليد (0.9) في الكحول؟',o:['يطفو','يرسب'],a:1,h:'قارن 0.9 مع 0.79.',w:'0.9 أكبر من 0.79، فيرسب الجليد في الكحول.'}
+]};
+const STN={volume:['مستكشف الحجم','🧊'],mass:['سيّد الميزان','⚖️'],density:['حاسب الكثافة','🧮'],float:['قبطان الطفو','⛵'],final:['خبير الكثافة','🏆']};
+
+/* ---------- الحالة ---------- */
+let S={pts:{},tries:{},hint:{}};
+try{const r=localStorage.getItem('density7');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('density7',JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const MAX=Object.values(Q).reduce((s,a)=>s+a.length*10,0);
+$('#maxp').textContent=MAX;
+$('#badges').innerHTML=Object.keys(STN).map(k=>`<span data-b="${k}" title="${STN[k][0]}">${STN[k][1]}</span>`).join('');
+
+const norm=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[،,٫]/g,'.').replace(/\s/g,'');
+function stnScore(k){return Q[k].reduce((s,_,i)=>s+(S.pts[k+i]||0),0)}
+function stnDone(k){return Q[k].every((_,i)=>S.pts[k+i]!==undefined)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('up');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('up'),2600)}
+function refresh(){
+  const tot=Object.values(S.pts).reduce((a,b)=>a+b,0);
+  $('#pts').textContent=tot;$('#meter').style.width=(100*tot/MAX)+'%';
+  for(const k in STN){
+    const d=stnDone(k),sc=stnScore(k),mx=Q[k].length*10;
+    document.querySelector(`[data-b="${k}"]`).classList.toggle('on',d);
+    document.querySelector(`#nav [data-p="${k}"]`).classList.toggle('done',d);
+    const st=d?(sc>=.8*mx?3:sc>=.5*mx?2:1):0;
+    document.querySelector(`#map [data-s="${k}"] .stars`).textContent='★'.repeat(st)+'☆'.repeat(3-st);
+  }
+  const f=$('#finalBox');
+  f.textContent=stnDone('final')?`أحسنت! جمعت ${tot} من ${MAX} نقطة. أنت الآن خبير الكثافة 🏆`:`أجب عن كل الأسئلة لترى نتيجتك النهائية. مجموعك حتى الآن: ${tot} من ${MAX}.`;
+}
+
+function renderQs(k){
+  const box=$('#q-'+k);
+  box.innerHTML=Q[k].map((q,i)=>{
+    const id=k+i;
+    const body=q.t==='mc'
+      ?`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>`
+      :`<div class="row"><input type="text" class="ans" inputmode="decimal" id="in-${id}" aria-label="الإجابة"> <span>${q.u}</span> <button class="main chk">تحقّق</button></div>`;
+    return `<div class="q" data-id="${id}" data-k="${k}" data-i="${i}"><span class="pts"></span><p class="qt"><span class="n">${i+1}</span>${q.q}</p>${body}<div class="row" style="margin-top:6px"><button class="hintb" style="min-height:36px;padding:2px 12px;font-size:14px">💡 تلميح</button></div><div class="fb"></div></div>`;
+  }).join('');
+  box.querySelectorAll('.q').forEach(el=>{
+    const id=el.dataset.id;
+    if(S.pts[id]!==undefined)markSolved(el,false);
+    else updPts(el);
+  });
+}
+function updPts(el){const id=el.dataset.id;el.querySelector('.pts').textContent=(S.pts[id]!==undefined?S.pts[id]:((S.tries[id]||0)>0||S.hint[id]?5:10))+' نقاط'}
+function fb(el,cls,txt){const f=el.querySelector('.fb');f.className='fb show '+cls;f.innerHTML=txt}
+function markSolved(el,fresh){
+  const k=el.dataset.k,i=+el.dataset.i,q=Q[k][i],id=el.dataset.id;
+  el.classList.add('solved');updPts(el);
+  el.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.j===q.a)b.classList.add('right')});
+  const inp=el.querySelector('input');if(inp){inp.value=fmt(q.a);inp.disabled=true;el.querySelector('.chk').disabled=true}
+  el.querySelector('.hintb').hidden=true;
+  fb(el,'good',(fresh?(S.pts[id]===10?'ممتاز! +10 ':'صحيح! +5 '):'✔ ')+q.w);
+}
+function answer(el,ok){
+  const k=el.dataset.k,id=el.dataset.id;
+  if(S.pts[id]!==undefined)return;
+  if(ok){
+    const was=stnDone(k);
+    S.pts[id]=((S.tries[id]||0)>0||S.hint[id])?5:10;save();markSolved(el,true);refresh();
+    if(!was&&stnDone(k))setTimeout(()=>toast(`ربحت وسام «${STN[k][0]}» ${STN[k][1]}`),500);
+  }else{
+    S.tries[id]=(S.tries[id]||0)+1;save();updPts(el);
+    const q=Q[el.dataset.k][+el.dataset.i];
+    fb(el,'try','ليس بعد. حاول مرة أخرى! تلميح: '+q.h);
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.q');if(!el)return;
+  const q=Q[el.dataset.k][+el.dataset.i];
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){const ok=+o.dataset.j===q.a;if(!ok){o.classList.add('wrong');o.disabled=true}answer(el,ok);return}
+  if(e.target.closest('.chk')){
+    const v=norm(el.querySelector('input').value);
+    if(v===''||isNaN(+v)){fb(el,'hint','اكتب عددًا أولًا.');return}
+    answer(el,Math.abs(+v-q.a)<=Math.abs(q.a)*0.01+1e-9);return;
+  }
+  if(e.target.closest('.hintb')){S.hint[el.dataset.id]=1;save();updPts(el);fb(el,'hint','💡 '+q.h)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.ans')){const c=e.target.closest('.q')?.querySelector('.chk');c&&c.click()}});
+
+/* ---------- التنقّل ---------- */
+const PAGES=['home','volume','mass','density','float','final'];
+function route(){
+  const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';
+  document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('show',s.id===p));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.p===p));
+  window.scrollTo(0,0);
+  if(p==='volume'){drawBox();drawCyl()}
+  if(p==='mass'){drawScale()}
+  if(p==='density'){drawTri();drawDens()}
+  if(p==='float'){drawTank(true)}
+}
+addEventListener('hashchange',route);
+$('#reset').onclick=()=>{S={pts:{},tries:{},hint:{}};save();Object.keys(Q).forEach(renderQs);refresh();toast('بدأنا من جديد!')};
+
+/* ---------- 1) صندوق المكعبات ---------- */
+function drawBox(){
+  const L=+$('#bL').value,W=+$('#bW').value,H=+$('#bH').value;
+  $('#bLv').textContent=L+' سم';$('#bWv').textContent=W+' سم';$('#bHv').textContent=H+' سم';
+  const c=Math.cos(Math.PI/6),s=.5,u=Math.min(300/((L+W)*c),190/(H+(L+W)*s))*.95;
+  const ox=200-(L-W)*c*u/2,oy=220-(230-(H+(L+W)*s)*u)/2;
+  const P=(x,y,z)=>[+(ox+(x-y)*c*u).toFixed(1),+(oy-(x+y)*s*u-z*u).toFixed(1)];
+  let g='';
+  const face=(pts,f)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${f}" stroke="#1e3a8a" stroke-width="1"/>`;
+  const cells=[];for(let z=0;z<H;z++)for(let x=0;x<L;x++)for(let y=0;y<W;y++)cells.push([x,y,z]);
+  cells.sort((a,b)=>a[2]-b[2]||(b[0]+b[1])-(a[0]+a[1]));
+  for(const [x,y,z] of cells){
+    const top=[P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)];
+    const fr=[P(x,y,z),P(x+1,y,z),P(x+1,y,z+1),P(x,y,z+1)];
+    const sd=[P(x,y,z),P(x,y+1,z),P(x,y+1,z+1),P(x,y,z+1)];
+    g+=face(sd,'#60a5fa')+face(fr,'#93c5fd')+face(top,'#dbeafe');
+  }
+  $('#boxSvg').innerHTML=g;
+  $('#boxRead').innerHTML=`الحجم = ${L} × ${W} × ${H} = <span class="big">${L*W*H}</span> سم³ &nbsp;(${L*W*H} مكعّبًا صغيرًا، كل واحد 1 سم³)`;
+}
+['#bL','#bW','#bH'].forEach(s=>$(s).addEventListener('input',drawBox));
+
+/* ---------- 2) المخبار ---------- */
+let obj={v:7,o:'stone'},dropped=false,level=10,objY=0;
+const CY={top:30,bot:270,max:30,x:150,w:100};
+const yOf=ml=>CY.bot-(CY.bot-CY.top)*ml/CY.max;
+function objShape(o,cx,cy){
+  if(o==='stone')return `<path d="M${cx-26},${cy+6} q4,-22 26,-24 q24,2 26,20 q-6,18 -28,18 q-20,0 -24,-14z" fill="#78716c" stroke="#292524" stroke-width="2"/><path d="M${cx-10},${cy-8} q8,-6 18,-2" stroke="#d6d3d1" stroke-width="3" fill="none"/>`;
+  if(o==='key')return `<g fill="#eab308" stroke="#713f12" stroke-width="2"><circle cx="${cx-14}" cy="${cy}" r="11"/><rect x="${cx-4}" y="${cy-4}" width="30" height="8" rx="2"/><rect x="${cx+16}" y="${cy+4}" width="5" height="8"/></g><circle cx="${cx-14}" cy="${cy}" r="4" fill="#fff"/>`;
+  return `<g stroke="#7f1d1d" stroke-width="2"><rect x="${cx-34}" y="${cy-12}" width="68" height="18" rx="6" fill="#ef4444"/><path d="M${cx-18},${cy-12} l6,-12 h22 l8,12z" fill="#fca5a5"/><circle cx="${cx-18}" cy="${cy+9}" r="8" fill="#1e293b"/><circle cx="${cx+18}" cy="${cy+9}" r="8" fill="#1e293b"/></g>`;
+}
+function drawCyl(){
+  let t='';
+  for(let m=0;m<=CY.max;m++){const y=yOf(m),big=m%5===0;t+=`<line x1="${CY.x+CY.w}" x2="${CY.x+CY.w-(big?22:10)}" y1="${y}" y2="${y}" stroke="#334155" stroke-width="${big?2:1}"/>`;if(big)t+=`<text x="${CY.x+CY.w+8}" y="${y+5}" font-size="15" font-weight="700" fill="#1e293b">${m}</text>`}
+  const wy=yOf(level),oy=dropped?objY:CY.top-10;
+  $('#cylSvg').innerHTML=`<g direction="ltr">
+   <rect x="${CY.x}" y="${wy}" width="${CY.w}" height="${CY.bot-wy}" fill="#7cc4f0" opacity=".75"/>
+   <line x1="${CY.x}" x2="${CY.x+CY.w}" y1="${wy}" y2="${wy}" stroke="#0369a1" stroke-width="3"/>
+   ${dropped||1?`<g>${objShape(obj.o,CY.x+CY.w/2,oy)}</g>`:''}
+   <path d="M${CY.x},${CY.top-14} V${CY.bot} q0,10 10,10 H${CY.x+CY.w-10} q10,0 10,-10 V${CY.top-14}" fill="none" stroke="#334155" stroke-width="3"/>
+   <rect x="${CY.x-30}" y="${CY.bot+10}" width="${CY.w+60}" height="10" rx="4" fill="#334155"/>
+   ${t}
+   <text x="${CY.x+CY.w+40}" y="${CY.top-2}" font-size="15" fill="#334155">mL</text>
+   <path d="M${CY.x-14},${wy} l-14,-8 v16z" fill="#e11d48"/>
+   <text x="${CY.x-34}" y="${wy+5}" text-anchor="end" font-size="16" font-weight="800" fill="#e11d48">${fmt(level)}</text>
+  </g>`;
+}
+$('#dispBtns').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  document.querySelectorAll('#dispBtns .chip').forEach(c=>c.classList.toggle('on',c===b));
+  obj={v:+b.dataset.v,o:b.dataset.o};dropped=false;level=10;$('#cylRead').textContent='قبل: 10 مل';$('#dropBtn').disabled=false;drawCyl()});
+$('#dropBtn').onclick=()=>{
+  if(dropped)return;dropped=true;$('#dropBtn').disabled=true;
+  const y0=CY.top-10,y1=CY.bot-22;
+  tween(900,p=>{objY=y0+(y1-y0)*p;level=10+obj.v*Math.max(0,(objY-yOf(10)+20)/(y1-yOf(10)+20));if(level<10)level=10;drawCyl()},()=>{
+    level=10+obj.v;drawCyl();
+    $('#cylRead').innerHTML=`قبل: 10 مل، بعد: ${10+obj.v} مل<br>حجم الجسم = ${10+obj.v} − 10 = <span class="big">${obj.v}</span> سم³`;
+  });
+};
+
+/* ---------- 3) الميزان ---------- */
+let full=false,juice=0;
+function drawScale(){
+  const r=500+1000*juice;
+  const lvl=60*juice;
+  $('#scaleSvg').innerHTML=`<g direction="ltr">
+   <rect x="80" y="170" width="240" height="44" rx="10" fill="#334155"/>
+   <rect x="150" y="180" width="100" height="26" rx="4" fill="#bbf7d0"/>
+   <text x="200" y="200" text-anchor="middle" font-size="20" font-weight="800" fill="#14532d" font-family="monospace">${Math.round(r)} g</text>
+   <rect x="100" y="158" width="200" height="12" rx="3" fill="#64748b"/>
+   <path d="M150,70 L160,158 H240 L250,70" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+   <path d="M${158-8*(1-lvl/88)},${158-lvl} L160,158 H240 L${242+8*(1-lvl/88)},${158-lvl}z" fill="#fb923c" opacity="${juice?0.9:0}"/>
+   <text x="200" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">${juice>.99?'وعاء + عصير':'وعاء فارغ'}</text>
+  </g>`;
+  $('#scRead').innerHTML=full?`الوعاء مع العصير: 1500 غم، الوعاء فارغًا: 500 غم<br>كتلة العصير = 1500 − 500 = <span class="big">1000</span> غم`:`الوعاء فارغًا: <span class="big">500</span> غم`;
+}
+$('#scEmpty').onclick=()=>{full=false;$('#scEmpty').classList.add('on');$('#scFull').classList.remove('on');const j0=juice;tween(500,p=>{juice=j0*(1-p);drawScale()})};
+$('#scFull').onclick=()=>{full=true;$('#scFull').classList.add('on');$('#scEmpty').classList.remove('on');const j0=juice;tween(1200,p=>{juice=j0+(1-j0)*p;drawScale()})};
+
+/* محوّل الوحدات */
+const UN=['ملغم','غم','كغم','طن'];
+function conv(){
+  const n=+norm($('#cvN').value),f=+$('#cvF').value,t=+$('#cvT').value;
+  if(isNaN(n)||$('#cvN').value.trim()===''){$('#cvRead').textContent='اكتب عددًا.';return}
+  const d=f-t,res=n*Math.pow(1000,d);
+  const how=d===0?'نفس الوحدة':d>0?`نضرب بـ 1000 ${d>1?d+' مرات':'مرة واحدة'}`:`نقسم على 1000 ${-d>1?(-d)+' مرات':'مرة واحدة'}`;
+  $('#cvRead').innerHTML=`${fmt(n)} ${UN[f]} = <span class="big">${fmt(res)}</span> ${UN[t]}<br><small>${how}</small>`;
+}
+['#cvN','#cvF','#cvT'].forEach(s=>$(s).addEventListener('input',conv));
+
+/* ---------- 4) المثلث ---------- */
+let triSel='density';
+const TRI={mass:['الكتلة = الكثافة × الحجم','#fbd3e9'],density:['الكثافة = الكتلة ÷ الحجم','#fff3a3'],volume:['الحجم = الكتلة ÷ الكثافة','#dcfce7']};
+function drawTri(){
+  const sel=k=>triSel===k;
+  const fill=k=>sel(k)?'#cbd5e1':TRI[k][1];
+  $('#triSvg').innerHTML=`<g direction="ltr">
+   <path class="part" data-k="mass" d="M150,12 L238,122 H62z" fill="${fill('mass')}" stroke="#1d4ed8" stroke-width="3"/>
+   <path class="part" data-k="volume" d="M62,122 H150 V218 H8z" fill="${fill('volume')}" stroke="#1d4ed8" stroke-width="3"/>
+   <path class="part" data-k="density" d="M150,122 H238 L292,218 H150z" fill="${fill('density')}" stroke="#1d4ed8" stroke-width="3"/>
+   <text x="150" y="98" text-anchor="middle" font-size="22" fill="#1e293b" pointer-events="none" ${sel('mass')?'opacity=".35"':''}>كتلة</text>
+   <text x="200" y="180" text-anchor="middle" font-size="20" fill="#1e293b" pointer-events="none" ${sel('density')?'opacity=".35"':''}>كثافة</text>
+   <text x="100" y="180" text-anchor="middle" font-size="20" fill="#1e293b" pointer-events="none" ${sel('volume')?'opacity=".35"':''}>حجم</text>
+   <text x="150" y="178" text-anchor="middle" font-size="26" fill="#1d4ed8" pointer-events="none">×</text>
+   <line x1="70" x2="230" y1="122" y2="122" stroke="#1d4ed8" stroke-width="5" pointer-events="none"/></g>`;
+  $('#triRead').innerHTML=`غطّيتَ <b>${{mass:'الكتلة',density:'الكثافة',volume:'الحجم'}[triSel]}</b>، فما بقي يعطيك:<br><span class="big">${TRI[triSel][0]}</span>`;
+}
+$('#triSvg').addEventListener('click',e=>{const p=e.target.closest('.part');if(p){triSel=p.dataset.k;drawTri()}});
+
+/* ---------- 5) مختبر الكثافة + المسطرة ---------- */
+function drawDens(){
+  const m=+$('#dM').value,v=+$('#dV').value,d=m/v;
+  $('#dMv').textContent=m+' غم';$('#dVv').textContent=v+' سم³';
+  const all=SOL.concat(LIQ.filter(l=>l[0]!=='ماء').map(l=>[l[0]+' (سائل)',l[1]])).concat([['ماء',1]]);
+  let best=all[0];all.forEach(a=>{if(Math.abs(Math.log(a[1]/d))<Math.abs(Math.log(best[1]/d)))best=a});
+  const close=Math.abs(best[1]-d)/best[1]<0.03;
+  $('#dRead').innerHTML=`الكثافة = ${m} ÷ ${v} = <span class="big">${fmt(d.toFixed(2))}</span> غم/سم³<br>${close?`مطابقة لـ <b>${best[0]}</b> ✔`:`أقرب مادة في الجدول: ${best[0]} (${fmt(best[1])})`} ${d<1?'، وتطفو في الماء':d>1?'، وترسب في الماء':''}`;
+  // مسطرة بمقياس لوغاريتمي مبسّط 0.02 → 20
+  const X=x=>380-340*(Math.log10(x)-Math.log10(0.02))/(Math.log10(20)-Math.log10(0.02));
+  const marks=[['كلكار',0.02],['خشب',0.5],['جليد',0.9],['ماء',1],['ألومنيوم',2.7],['حديد',7.8],['فضة',10.5],['ذهب',19.3]];
+  let s=`<line x1="40" x2="380" y1="70" y2="70" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<rect x="${X(1)}" y="64" width="${X(0.02)-X(1)}" height="12" fill="#7cc4f0" opacity=".6"/>`;
+  marks.forEach((k,i)=>{const x=X(k[1]),up=i%2===0;s+=`<line x1="${x}" x2="${x}" y1="62" y2="78" stroke="#1e293b" stroke-width="2"/><text x="${x}" y="${up?50:100}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${k[0]}</text><text x="${x}" y="${up?34:116}" text-anchor="middle" font-size="12" fill="#475569">${fmt(k[1])}</text>`});
+  const px=Math.max(40,Math.min(380,X(Math.max(.02,Math.min(20,d)))));
+  s+=`<path d="M${px},122 l-9,14 h18z" fill="#e11d48"/><text x="${px}" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">جسمك</text>`;
+  s+=`<text x="${(X(1)+X(0.02))/2}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">يطفو في الماء</text>`;
+  $('#rulerSvg').innerHTML='<g direction="ltr">'+s+'</g>';
+}
+['#dM','#dV'].forEach(s=>$(s).addEventListener('input',drawDens));
+
+/* ---------- 6) حوض الطفو ---------- */
+const TL=[['ماء',1,'#7cc4f0'],['زيت زيتون',0.92,'#d9c24a'],['كحول',0.79,'#c7e9f7'],['زئبق',13.53,'#b8c0c8']];
+const TM=[['خشب صنوبر',0.5,'#c08a4b'],['جليد',0.9,'#e0f2fe'],['مطاط',0.95,'#334155'],['ألومنيوم',2.7,'#cbd5e1'],['حديد',7.8,'#6b7280'],['فضة',10.5,'#e5e7eb'],['ذهب',19.3,'#facc15']];
+let liq=0,mat=0,cubeY=20,cubeTarget=0;
+$('#liqBtns').innerHTML='<b style="font-size:15px">السائل:</b> '+TL.map((l,i)=>`<button class="chip${i===0?' on':''}" data-i="${i}">${l[0]} ${fmt(l[1])}</button>`).join('');
+$('#matBtns').innerHTML='<b style="font-size:15px">المكعّب:</b> '+TM.map((m,i)=>`<button class="chip${i===0?' on':''}" data-i="${i}">${m[0]} ${fmt(m[1])}</button>`).join('');
+const TK={x:90,w:220,top:40,bot:240,surf:100,c:56};
+function target(){const dl=TL[liq][1],dm=TM[mat][1];if(dm<dl){const f=dm/dl;return TK.surf-TK.c*(1-f)}return TK.bot-TK.c-2}
+function drawTank(anim){
+  const L=TL[liq],M=TM[mat],cx=200-TK.c/2;
+  $('#tankSvg').innerHTML=`<g direction="ltr">
+   <rect x="${TK.x}" y="${TK.surf}" width="${TK.w}" height="${TK.bot-TK.surf}" fill="${L[2]}" opacity=".55"/>
+   <rect x="${cx}" y="${cubeY}" width="${TK.c}" height="${TK.c}" rx="3" fill="${M[2]}" stroke="#1e293b" stroke-width="2.5"/>
+   <rect x="${cx}" y="${cubeY}" width="${TK.c}" height="10" rx="3" fill="#fff" opacity=".35"/>
+   <rect x="${TK.x}" y="${TK.surf}" width="${TK.w}" height="${TK.bot-TK.surf}" fill="${L[2]}" opacity=".35"/>
+   <line x1="${TK.x}" x2="${TK.x+TK.w}" y1="${TK.surf}" y2="${TK.surf}" stroke="#0369a1" stroke-width="2"/>
+   <path d="M${TK.x},${TK.top} V${TK.bot} H${TK.x+TK.w} V${TK.top}" fill="none" stroke="#334155" stroke-width="4"/>
+  </g>`;
+  const dl=L[1],dm=M[1],fl=dm<dl;
+  $('#tankRead').innerHTML=`${M[0]} (${fmt(dm)}) ${fl?'أقل':'أكبر'} من ${L[0]} (${fmt(dl)}) ← <span class="big">${fl?'يطفو':'يرسب'}</span>${fl?`<br><small>الجزء المغمور تقريبًا ${Math.round(100*dm/dl)}% من المكعّب</small>`:''}`;
+  if(anim){cubeY=10;const y0=cubeY,y1=target();
+    tween(1100,p=>{cubeY=y0+(y1-y0)*p;drawTank(false)},()=>{cubeY=y1;drawTank(false)})}
+}
+$('#liqBtns').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;liq=+b.dataset.i;$('#liqBtns').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));drawTank(true)});
+$('#matBtns').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;mat=+b.dataset.i;$('#matBtns').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));drawTank(true)});
+
+/* ---------- تشغيل ---------- */
+Object.keys(Q).forEach(renderQs);
+conv();refresh();route();
+window.__S=()=>S;
+}
+</script>
+
+</body>
+</html>
